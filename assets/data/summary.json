@@ -129,11 +129,11 @@
  "genshin": {
   "title": "Irminsul Records",
   "world": "Teyvat",
-  "current": "7.2",
-  "name": "Hour of Ruin",
+  "current": "7.3",
+  "name": "The World She Loves",
   "chars": 124,
   "lines": 1225,
-  "versions": 54,
+  "versions": 55,
   "faces": [
    "furina",
    "zhongli",
@@ -153,88 +153,43 @@
    "lumine"
   ],
   "now": {
-   "v": "7.2",
-   "name": "Hour of Ruin",
-   "start": "2026-11-04T03:00:00.000Z",
-   "end": "2026-12-16T03:00:00.000Z",
+   "v": "7.3",
+   "name": "The World She Loves",
+   "start": "2026-12-16T03:00:00.000Z",
+   "end": "2027-01-27T03:00:00.000Z",
    "next": {
-    "v": "7.3",
-    "name": "The World She Loves",
-    "start": "2026-12-16T03:00:00.000Z"
+    "v": "7.4",
+    "name": "",
+    "start": "2027-01-27T03:00:00.000Z"
    },
    "banners": [
     {
-     "name": "Myriad Patterns Unfold",
+     "name": "Angel's Reverie",
      "kind": "char",
-     "start": "2026-11-04T03:00:00.000Z",
-     "end": "2026-11-24T03:00:00.000Z",
+     "start": "2026-12-16T03:00:00.000Z",
+     "end": "2027-01-27T03:00:00.000Z",
      "chars": [
-      "mitya"
+      "nicole"
      ]
     },
     {
-     "name": "Chanson of Many Waters",
+     "name": "The Northerly Wind's Song of Triumph",
      "kind": "char",
-     "start": "2026-11-04T03:00:00.000Z",
-     "end": "2026-11-24T03:00:00.000Z",
+     "start": "2026-12-16T03:00:00.000Z",
+     "end": "2027-01-27T03:00:00.000Z",
      "chars": [
-      "furina"
-     ]
-    },
-    {
-     "name": "Harmonious Abundance",
-     "kind": "char",
-     "start": "2026-11-24T03:00:00.000Z",
-     "end": "2026-12-16T03:00:00.000Z",
-     "chars": [
-      "zibai"
-     ]
-    },
-    {
-     "name": "Ya-hoho! Compendium",
-     "kind": "char",
-     "start": "2026-11-24T03:00:00.000Z",
-     "end": "2026-12-16T03:00:00.000Z",
-     "chars": [
-      "linnea"
-     ]
-    },
-    {
-     "name": "Names Forged Beneath Blazing Skies",
-     "kind": "chronicle",
-     "start": "2026-11-24T03:00:00.000Z",
-     "end": "2026-12-16T03:00:00.000Z",
-     "chars": [
-      "varesa",
-      "chasca",
-      "xilonen",
-      "mualani",
-      "kinich"
+      "varka"
      ]
     }
    ]
   },
   "art": [
-   "mitya",
-   "furina",
-   "zibai",
-   "linnea",
-   "varesa",
-   "chasca",
-   "xilonen",
-   "mualani",
-   "kinich"
+   "nicole",
+   "varka"
   ],
   "names": {
-   "mitya": "Mitya",
-   "furina": "Furina",
-   "zibai": "Zibai",
-   "linnea": "Linnea",
-   "varesa": "Varesa",
-   "chasca": "Chasca",
-   "xilonen": "Xilonen",
-   "mualani": "Mualani",
-   "kinich": "Kinich"
+   "nicole": "Nicole",
+   "varka": "Varka"
   },
   "theater": {
    "season": 30,
