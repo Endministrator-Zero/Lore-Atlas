@@ -5,9 +5,15 @@ name: Update game data
 on:
   schedule:
     # Daily server reset is 4:00 AM China time (UTC+8) = 20:00 UTC = 1:30 AM India time.
-    # Run a few minutes after it, so new daily data (and a new Theater season on the 1st) is picked up.
+    # GitHub often starts scheduled runs hours late when it is busy, so there are several start times
+    # in the two hours after the reset: whichever starts first picks up the new day (and a new Theater
+    # season on the 1st). Each run takes about a minute and only saves something when the data changed.
     - cron: "5 20 * * *"
-    # Second pass at 11:35 AM China time, after version-day maintenance and phase-2 banners go live.
+    - cron: "35 20 * * *"
+    - cron: "5 21 * * *"
+    - cron: "35 21 * * *"
+    # Midday passes, after version-day maintenance and phase-2 banners go live (11:05 and 11:35 AM China time).
+    - cron: "5 3 * * *"
     - cron: "35 3 * * *"
   workflow_dispatch:
 

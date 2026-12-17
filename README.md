@@ -23,12 +23,12 @@ To stop the server, press `Ctrl + C` in the terminal. Opening the HTML files by 
 
 ## How the site updates by itself
 
-The file `.github/workflows/update.yml` tells GitHub to run the updater twice a day:
+The file `.github/workflows/update.yml` tells GitHub to run the updater:
 
-- a few minutes after the daily server reset, which is 4:00 AM China time (UTC+8), 20:00 UTC, or 1:30 AM India time
-- again at 11:35 AM China time, after version-day maintenance and second-phase banners go live
+- four times in the two hours after the daily server reset, which is 4:00 AM China time (UTC+8), 20:00 UTC, or 1:30 AM India time
+- twice around 11 AM China time, after version-day maintenance and second-phase banners go live
 
-GitHub can start scheduled runs a little late when it is busy. The updater is the script `tools/update.mjs`. When something changed, GitHub commits the new data and the live site refreshes.
+GitHub often starts scheduled runs late (sometimes by hours) when it is busy. Having several start times means one of them usually lands soon after the reset. Runs never overlap, and a run only saves something when the data actually changed. The updater is the script `tools/update.mjs`. When something changed, GitHub commits the new data and the live site refreshes.
 
 What the updater refreshes without any help:
 
