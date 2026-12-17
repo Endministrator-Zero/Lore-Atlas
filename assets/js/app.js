@@ -125,7 +125,7 @@
     order.forEach(function (k, i) {
       var list = groups[k], s = status(list[0].start, list[0].end);
       add(banners, h('div', { class: 'phase' },
-        h('div', { class: 'phase-head' }, h('span', { class: 'lbl', text: 'Phase ' + (i + 1) + ' · ' + span(list[0].start, list[0].end) }), h('span', { class: 'pill live-' + s.key, text: s.text })),
+        h('div', { class: 'phase-head' }, h('span', { class: 'lbl', text: 'Phase ' + (i + 1) + ' · ' + span(list[0].start, list[0].end) + (list.some(function (b) { return b.estimated; }) ? ' · start date expected' : '') }), h('span', { class: 'pill live-' + s.key, text: s.text })),
         h('div', { class: 'banners' }, list.map(function (b) {
           return h('div', { class: 'banner k-' + b.kind + ' st-' + status(b.start, b.end).key },
             h('span', { class: 'lbl', text: KIND[b.kind] || 'Banner' }),
@@ -651,7 +651,7 @@
       : c.name + ' has never had a limited banner, so there is no wait to track.' }));
     var KIND = { debut: 'Debut', rerun: 'Rerun', chronicle: 'Chronicled' };
     var head = b.live
-      ? h('div', { class: 'bn-big live' }, h('b', { text: 'On a banner now' }), h('span', { text: status(b.live.start, b.live.end) }))
+      ? h('div', { class: 'bn-big live' }, h('b', { text: 'On a banner now' }), h('span', { text: status(b.live.start, b.live.end).text }))
       : h('div', { class: 'bn-big' }, h('b', { text: String(b.since) }), h('span', { text: (b.since === 1 ? 'banner phase' : 'banner phases') + ' since the last run' }), h('small', { text: b.days + ' days ago, version ' + b.last[1] }));
     var first = b.runs.length ? Date.parse(b.runs[0][0]) : Date.now(), span0 = Math.max(1, Date.now() - first);
     var track = h('div', { class: 'bn-track', role: 'list' }, b.runs.map(function (r) {

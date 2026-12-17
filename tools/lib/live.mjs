@@ -208,6 +208,23 @@ export function buildLive(game, knownVersion) {
     }
     if (!cal) { const ann = genshinOfficial(); if (ann.length) now.sources.push('official notices'); for (const e of events) { const f = ann.find(a => a.title.includes(e.name)); if (f) { e.start ||= f.start; e.end ||= f.end; } } }
   }
+  // a later phase without a date on the wiki: it starts 20 days into the version, at 18:00 server time (UTC+8)
+  if (game === 'genshin') {
+    const phases = [...new Set(now.banners.map(b => b.phase).filter(Boolean))];
+    for (const b of now.banners) {
+      const i = phases.indexOf(b.phase);
+      if (i <= 0 || (b.start && b.start !== now.start)) continue;
+      const twin = now.banners.find(x => x.phase === b.phase && x.start && x.start !== now.start);
+      const d = new Date(Date.parse(now.start) + 20 * DAY * i);
+      b.start = twin ? twin.start : new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 10)).toISOString();
+      b.end = now.end; b.estimated = twin ? !!twin.estimated : true;
+    }
+    // an earlier phase ends when the next one starts
+    for (const b of now.banners) {
+      const i = phases.indexOf(b.phase), nx = now.banners.find(x => phases.indexOf(x.phase) === i + 1);
+      if (i >= 0 && nx && (!b.end || Date.parse(b.end) > Date.parse(nx.start) + DAY)) b.end = nx.start;
+    }
+  }
   // phases: fill missing banner ends from the next banner start or the version end
   const starts = [...new Set(now.banners.map(b => b.start).filter(Boolean))].sort();
   for (const b of now.banners) {

@@ -131,7 +131,7 @@
   "world": "Teyvat",
   "current": "7.3",
   "name": "The World She Loves",
-  "chars": 124,
+  "chars": 126,
   "lines": 1225,
   "versions": 55,
   "faces": [
@@ -164,9 +164,27 @@
    },
    "banners": [
     {
-     "name": "Angel's Reverie",
+     "name": "Darkest Night Turns to Dawn",
      "kind": "char",
      "start": "2026-12-16T03:00:00.000Z",
+     "end": "2027-01-05T13:59:00.000Z",
+     "chars": [
+      "anastasya"
+     ]
+    },
+    {
+     "name": "In the Pale Star's Service",
+     "kind": "char",
+     "start": "2026-12-16T03:00:00.000Z",
+     "end": "2027-01-05T13:59:00.000Z",
+     "chars": [
+      "danica"
+     ]
+    },
+    {
+     "name": "Angel's Reverie",
+     "kind": "char",
+     "start": "2027-01-05T10:00:00.000Z",
      "end": "2027-01-27T03:00:00.000Z",
      "chars": [
       "nicole"
@@ -175,7 +193,7 @@
     {
      "name": "The Northerly Wind's Song of Triumph",
      "kind": "char",
-     "start": "2026-12-16T03:00:00.000Z",
+     "start": "2027-01-05T10:00:00.000Z",
      "end": "2027-01-27T03:00:00.000Z",
      "chars": [
       "varka"
@@ -188,6 +206,8 @@
    "varka"
   ],
   "names": {
+   "anastasya": "Anastasya",
+   "danica": "Danica",
    "nicole": "Nicole",
    "varka": "Varka"
   },

@@ -11,6 +11,7 @@ import { buildGenshin } from './lib/genshin.mjs';
 import { buildLive, versionFacts } from './lib/live.mjs';
 import { bannerHistory } from './lib/history.mjs';
 import { buildTheater } from './lib/theater.mjs';
+import { addProvisional } from './lib/provisional.mjs';
 import { buildStory } from './lib/story.mjs';
 
 const DAY = 864e5;
@@ -88,6 +89,11 @@ async function run(game) {
   let live = null;
   if (!process.env.LORE_NO_LIVE) live = buildLive(game, content.meta.current);
   const d = game === 'wuwa' ? await buildWuwa(content, live?.v) : await buildGenshin(content, live?.v);
+  // characters on this version's banners that the game data does not have yet
+  if (live) {
+    const wanted = [...(live.newChars || []), ...(live.banners || []).filter(b => b.kind !== 'weapon').flatMap(b => b.chars || [])];
+    try { await addProvisional(game, wanted, d, live.v); } catch (e) { warn(game, 'new character fallback failed:', e.message); }
+  }
   // short names people actually use ("Kazuha", "Childe", "Traveler") work everywhere in content/
   const words = {};
   for (const c of d.chars) for (const w of c.name.split(/[ :]+/)) if (w.length > 2) (words[w] = words[w] || new Set()).add(c.same || c.id);
